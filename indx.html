@@ -1,0 +1,50 @@
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Valyuta Kursi | Aslbek</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #1e293b; padding: 30px; border-radius: 15px; box-shadow: 0 0 20px rgba(0,0,0,0.5); width: 400px; text-align: center; }
+        h2 { color: #38bdf8; margin-bottom: 20px; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
+        .res-box { background: #334155; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; font-size: 20px; color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Valyuta Kalkulyatori</h2>
+    <input type="number" id="amount" placeholder="Summani kiriting (UZS)..." oninput="convert()">
+    
+    <select id="currency" onchange="convert()">
+        <option value="USD">USD (Dollar)</option>
+        <option value="EUR">EUR (Yevro)</option>
+    </select>
+
+    <div class="res-box" id="result">Natija: 0.00</div>
+</div>
+
+<script>
+    function convert() {
+        let amount = document.getElementById('amount').value;
+        let currency = document.getElementById('currency').value;
+        let resultDiv = document.getElementById('result');
+
+        // Kurslar (Shunchaki misol uchun, buni keyinchalik API bilan ulasa bo'ladi)
+        const rates = {
+            USD: 12600, // 1 USD = 12600 so'm
+            EUR: 13500  // 1 EUR = 13500 so'm
+        };
+
+        if (amount > 0) {
+            let res = (amount / rates[currency]).toFixed(2);
+            resultDiv.innerText = `${res} ${currency}`;
+        } else {
+            resultDiv.innerText = "Natija: 0.00";
+        }
+    }
+</script>
+
+</body>
+</html>
